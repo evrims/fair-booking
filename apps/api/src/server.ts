@@ -1,8 +1,17 @@
 import { createApp } from './app.js';
+import { ConfigError, loadConfig, type Config } from './config.js';
 
-// Validated configuration replaces this in the next step.
-const port = Number(process.env.PORT ?? 3000);
+let config: Config;
+try {
+  config = loadConfig();
+} catch (error) {
+  if (error instanceof ConfigError) {
+    console.error(error.message);
+    process.exit(1);
+  }
+  throw error;
+}
 
-createApp().listen(port, () => {
-  console.log(`API listening on http://localhost:${String(port)}`);
+createApp().listen(config.port, () => {
+  console.log(`API listening on http://localhost:${String(config.port)} (${config.nodeEnv})`);
 });
