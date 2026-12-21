@@ -5,7 +5,7 @@
   "description": "Fair Booking REST API",
   "type": "module",
   "scripts": {
-    "dev": "tsx watch --env-file-if-exists=.env --conditions=@fair-booking/source src/server.ts",
+    "dev": "tsx watch --env-file-if-exists=.env --conditions=@fair-booking/source src/server.ts | pino-pretty",
     "build": "tsc -p tsconfig.build.json",
     "start": "node --env-file-if-exists=.env dist/server.js",
     "typecheck": "tsc -p tsconfig.json"
@@ -14,12 +14,15 @@
     "@fair-booking/shared": "workspace:*",
     "express": "^5.3.0",
     "helmet": "^9.0.0",
+    "pino": "^10.4.0",
+    "pino-http": "^11.0.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",
     "@types/node": "^24.19.5",
     "@types/supertest": "^7.2.1",
+    "pino-pretty": "^13.2.0",
     "supertest": "^7.3.2",
     "tsx": "^4.23.16"
   }

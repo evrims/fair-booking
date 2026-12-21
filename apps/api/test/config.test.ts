@@ -3,13 +3,14 @@ import { ConfigError, loadConfig } from '../src/config.js';
 
 describe('loadConfig', () => {
   it('uses defaults when nothing is set', () => {
-    expect(loadConfig({})).toEqual({ nodeEnv: 'development', port: 3000 });
+    expect(loadConfig({})).toEqual({ nodeEnv: 'development', port: 3000, logLevel: 'info' });
   });
 
   it('reads and coerces values from the environment', () => {
-    expect(loadConfig({ NODE_ENV: 'production', PORT: '8080' })).toEqual({
+    expect(loadConfig({ NODE_ENV: 'production', PORT: '8080', LOG_LEVEL: 'debug' })).toEqual({
       nodeEnv: 'production',
       port: 8080,
+      logLevel: 'debug',
     });
   });
 
@@ -17,6 +18,7 @@ describe('loadConfig', () => {
     expect(loadConfig({ PATH: '/usr/bin', HOME: '/home/x' })).toEqual({
       nodeEnv: 'development',
       port: 3000,
+      logLevel: 'info',
     });
   });
 
@@ -26,6 +28,10 @@ describe('loadConfig', () => {
 
   it('rejects an unknown NODE_ENV', () => {
     expect(() => loadConfig({ NODE_ENV: 'staging' })).toThrow(/NODE_ENV/);
+  });
+
+  it('rejects an unknown LOG_LEVEL', () => {
+    expect(() => loadConfig({ LOG_LEVEL: 'verbose' })).toThrow(/LOG_LEVEL/);
   });
 
   it('names every invalid variable in one error', () => {

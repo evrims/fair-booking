@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+const LOG_LEVELS = ['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent'] as const;
+
 /**
  * Environment variables the API reads. Values arrive as strings, so numbers
  * are coerced. Other variables in the environment are ignored.
@@ -7,11 +9,15 @@ import { z } from 'zod';
 const EnvSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().int().min(1).max(65_535).default(3000),
+  LOG_LEVEL: z.enum(LOG_LEVELS).default('info'),
 });
+
+export type LogLevel = (typeof LOG_LEVELS)[number];
 
 export interface Config {
   readonly nodeEnv: 'development' | 'test' | 'production';
   readonly port: number;
+  readonly logLevel: LogLevel;
 }
 
 export class ConfigError extends Error {
@@ -36,5 +42,6 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
   return {
     nodeEnv: result.data.NODE_ENV,
     port: result.data.PORT,
+    logLevel: result.data.LOG_LEVEL,
   };
 }
