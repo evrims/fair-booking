@@ -4,24 +4,24 @@ Fair Booking is a B2B application. Our company runs a stand at a fair for 2–3 
 
 ## Glossary
 
-| Term | Meaning |
-| --- | --- |
-| Fair | An event with dates, a location and a stand run by our company |
-| Representative | One of our company's people who meets visitors in a slot |
-| Slot | A free-form time window at a fair, with at least one representative |
-| Company | A customer or partner company; visitors belong to one |
-| Contact | A person from a company (a visitor); email is optional |
-| Registration | A contact taking part in a slot |
-| Opportunity | A business opportunity with the visitor's company, created after a meeting |
+| Term             | Meaning                                                                      |
+| ---------------- | ---------------------------------------------------------------------------- |
+| Fair             | An event with dates, a location and a stand run by our company               |
+| Representative   | One of our company's people who meets visitors in a slot                     |
+| Slot             | A free-form time window at a fair, with at least one representative          |
+| Company          | A customer or partner company; visitors belong to one                        |
+| Contact          | A person from a company (a visitor); email is optional                       |
+| Registration     | A contact taking part in a slot                                              |
+| Opportunity      | A business opportunity with the visitor's company, created after a meeting   |
 | Fair access code | A code shown as a QR code at the stand; lets visitors register without login |
 
 ## Roles
 
-| Role | Source | Can do |
-| --- | --- | --- |
-| `Admin` | Entra app role | Everything a FairManager can, plus manage fairs and representatives |
-| `FairManager` | Entra app role | Manage slots, companies, contacts, registrations and opportunities |
-| Visitor | No login | View a fair's open slots and register themselves and colleagues, using the fair access code |
+| Role          | Source         | Can do                                                                                      |
+| ------------- | -------------- | ------------------------------------------------------------------------------------------- |
+| `Admin`       | Entra app role | Everything a FairManager can, plus manage fairs and representatives                         |
+| `FairManager` | Entra app role | Manage slots, companies, contacts, registrations and opportunities                          |
+| Visitor       | No login       | View a fair's open slots and register themselves and colleagues, using the fair access code |
 
 ## Entities
 
@@ -89,7 +89,7 @@ A representative doesn't need a login. If they have one, `entraObjectId` links t
 1. A slot ends after it starts and lies within the fair's dates (in the fair's time zone).
 2. A slot has at least one representative, and every representative on it works at that fair.
 3. A representative can't be in two overlapping slots that aren't cancelled. The service checks this in a transaction; a PostgreSQL exclusion constraint can enforce it later.
-4. A slot belongs to one visitor company. All registered contacts belong to that company. *(Assumption: one company per meeting.)*
+4. A slot belongs to one visitor company. All registered contacts belong to that company. _(Assumption: one company per meeting.)_
 5. A slot becomes `booked` with its first registration and goes back to `open` if the last registration is removed.
 6. Public registration needs an `active` fair and a valid fair access code, and is rate limited.
 7. A visitor can pick an existing company or enter a new one. New companies from visitors are `verified = false` until a FairManager reviews them.

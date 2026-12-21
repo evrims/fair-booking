@@ -21,29 +21,29 @@ flowchart LR
 
 ## Containers
 
-| Container | Technology | Responsibility |
-| --- | --- | --- |
-| Web app | React, Vite, MUI, MSAL, HeyAPI client | Staff UI and public visitor pages |
-| API | Node.js, TypeScript, Express (NestJS later) | REST API, business rules, authorization, outbox dispatcher |
-| Worker | Node.js, TypeScript | Consumes the queue and sends emails |
-| Database | PostgreSQL | All business data, audit log, outbox |
-| Queue | Amazon SQS (LocalStack locally) | Decouples sending emails from requests |
-| Email | Amazon SES (Mailpit locally) | Delivers emails |
-| Identity | Microsoft Entra ID | Staff login, app roles `Admin` and `FairManager` |
+| Container | Technology                                  | Responsibility                                             |
+| --------- | ------------------------------------------- | ---------------------------------------------------------- |
+| Web app   | React, Vite, MUI, MSAL, HeyAPI client       | Staff UI and public visitor pages                          |
+| API       | Node.js, TypeScript, Express (NestJS later) | REST API, business rules, authorization, outbox dispatcher |
+| Worker    | Node.js, TypeScript                         | Consumes the queue and sends emails                        |
+| Database  | PostgreSQL                                  | All business data, audit log, outbox                       |
+| Queue     | Amazon SQS (LocalStack locally)             | Decouples sending emails from requests                     |
+| Email     | Amazon SES (Mailpit locally)                | Delivers emails                                            |
+| Identity  | Microsoft Entra ID                          | Staff login, app roles `Admin` and `FairManager`           |
 
 ## Modules
 
 The API is split by business capability. A module may call another module only through that module's public service interface, never its repository or tables.
 
-| Module | Owns |
-| --- | --- |
-| `fairs` | Fairs, fair access codes, representatives, slots |
-| `companies` | Companies, contacts |
-| `registrations` | Registrations, public registration flow |
-| `opportunities` | Opportunities |
-| `notifications` | Outbox messages, email templates, dispatcher |
-| `audit` | Audit events |
-| `auth` | Token validation, current user, role checks (cross-cutting) |
+| Module          | Owns                                                        |
+| --------------- | ----------------------------------------------------------- |
+| `fairs`         | Fairs, fair access codes, representatives, slots            |
+| `companies`     | Companies, contacts                                         |
+| `registrations` | Registrations, public registration flow                     |
+| `opportunities` | Opportunities                                               |
+| `notifications` | Outbox messages, email templates, dispatcher                |
+| `audit`         | Audit events                                                |
+| `auth`          | Token validation, current user, role checks (cross-cutting) |
 
 ## Layers
 
@@ -93,16 +93,16 @@ sequenceDiagram
 
 ## AWS target
 
-| Need | AWS service |
-| --- | --- |
-| API and worker containers | ECS on Fargate behind an Application Load Balancer |
-| Database | RDS for PostgreSQL (Multi-AZ in production), deletion protection on |
-| Queue | SQS with a dead-letter queue |
-| Email | SES with a verified domain |
-| Web app | S3 + CloudFront |
-| Secrets and config | Secrets Manager, SSM Parameter Store |
-| Logs and metrics | CloudWatch |
-| Infrastructure as code | Terraform, data layer in its own state |
+| Need                      | AWS service                                                         |
+| ------------------------- | ------------------------------------------------------------------- |
+| API and worker containers | ECS on Fargate behind an Application Load Balancer                  |
+| Database                  | RDS for PostgreSQL (Multi-AZ in production), deletion protection on |
+| Queue                     | SQS with a dead-letter queue                                        |
+| Email                     | SES with a verified domain                                          |
+| Web app                   | S3 + CloudFront                                                     |
+| Secrets and config        | Secrets Manager, SSM Parameter Store                                |
+| Logs and metrics          | CloudWatch                                                          |
+| Infrastructure as code    | Terraform, data layer in its own state                              |
 
 ## Repository layout
 
@@ -123,15 +123,15 @@ CLAUDE.md
 
 ## Milestones
 
-| # | Milestone | Outcome |
-| --- | --- | --- |
-| 0 | Repository setup | Monorepo, Docker Compose, CI with lint and tests |
-| 1 | Authentication | Entra login, JWT validation, roles, `/me` |
-| 2 | Fairs, representatives, slots | Admin manages fairs; managers create slots |
-| 3 | Companies and contacts | CRUD, visitor-created companies |
-| 4 | Public registration | QR code, open slots, register self and colleagues |
-| 5 | Notifications | Outbox, SQS, worker, emails |
-| 6 | Opportunities | Created from slots |
-| 7 | Audit and concurrency | Audit log, optimistic locking |
-| 8 | AWS deployment | Containers, RDS, SQS, SES, CloudFront |
-| 9 | NestJS migration | API rebuilt on NestJS, same domain code |
+| #   | Milestone                     | Outcome                                           |
+| --- | ----------------------------- | ------------------------------------------------- |
+| 0   | Repository setup              | Monorepo, Docker Compose, CI with lint and tests  |
+| 1   | Authentication                | Entra login, JWT validation, roles, `/me`         |
+| 2   | Fairs, representatives, slots | Admin manages fairs; managers create slots        |
+| 3   | Companies and contacts        | CRUD, visitor-created companies                   |
+| 4   | Public registration           | QR code, open slots, register self and colleagues |
+| 5   | Notifications                 | Outbox, SQS, worker, emails                       |
+| 6   | Opportunities                 | Created from slots                                |
+| 7   | Audit and concurrency         | Audit log, optimistic locking                     |
+| 8   | AWS deployment                | Containers, RDS, SQS, SES, CloudFront             |
+| 9   | NestJS migration              | API rebuilt on NestJS, same domain code           |

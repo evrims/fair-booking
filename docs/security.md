@@ -15,14 +15,14 @@ flowchart LR
     api -->|HTTPS| sqs
 ```
 
-| Rule | How |
-| --- | --- |
-| The database is never reachable from the internet | RDS in private subnets, "Publicly accessible" = No, no route to an internet gateway |
-| Only the application can reach the database | RDS security group allows port 5432 only from the API, worker and migration task security groups, never from an IP range |
-| Only the load balancer can reach the API | API security group allows the app port only from the load balancer's security group |
-| Only HTTPS from the outside | Load balancer listens on 443 with an ACM certificate; port 80 only redirects to 443 |
-| The frontend bucket is private | S3 Block Public Access on; CloudFront reads it through Origin Access Control |
-| Developers don't open database ports | For debugging, use ECS Exec into a task or a one-off task; no bastion with SSH, no public database |
+| Rule                                              | How                                                                                                                      |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| The database is never reachable from the internet | RDS in private subnets, "Publicly accessible" = No, no route to an internet gateway                                      |
+| Only the application can reach the database       | RDS security group allows port 5432 only from the API, worker and migration task security groups, never from an IP range |
+| Only the load balancer can reach the API          | API security group allows the app port only from the load balancer's security group                                      |
+| Only HTTPS from the outside                       | Load balancer listens on 443 with an ACM certificate; port 80 only redirects to 443                                      |
+| The frontend bucket is private                    | S3 Block Public Access on; CloudFront reads it through Origin Access Control                                             |
+| Developers don't open database ports              | For debugging, use ECS Exec into a task or a one-off task; no bastion with SSH, no public database                       |
 
 Tasks run in public subnets without a NAT gateway to save costs; see [ADR 0008](adr/0008-network-layout-without-nat.md).
 

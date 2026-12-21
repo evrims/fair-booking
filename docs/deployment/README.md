@@ -6,18 +6,18 @@ Region: `eu-central-1` (Frankfurt). Every resource gets the tag `Project=fair-bo
 
 ## Steps
 
-| Step | What | Runbook |
-| --- | --- | --- |
-| D0 | Account security and cost guardrails | this file, below |
-| D1 | Docker image of the API pushed to ECR | `d1-ecr.md` |
-| D2 | RDS PostgreSQL in private subnets | `d2-rds.md` |
-| D3 | API on ECS Fargate behind a load balancer, secrets, migrations as a one-off task | `d3-ecs-api.md` |
-| D3b (optional) | API Gateway HTTP API in front of the API: Entra JWT authorizer, throttling; compare with the load balancer | `d3b-api-gateway.md` |
-| D4 | Frontend on S3 + CloudFront, Entra redirect URI | `d4-frontend.md` |
-| D5 | SQS queue, worker service, SES | `d5-notifications.md` |
-| D6 | GitHub Actions deployment via OIDC | `d6-cicd.md` |
-| D7 | Terraform: base stack and session stack | `d7-terraform.md` |
-| D8 | CloudWatch logs and alarms | `d8-monitoring.md` |
+| Step           | What                                                                                                       | Runbook               |
+| -------------- | ---------------------------------------------------------------------------------------------------------- | --------------------- |
+| D0             | Account security and cost guardrails                                                                       | this file, below      |
+| D1             | Docker image of the API pushed to ECR                                                                      | `d1-ecr.md`           |
+| D2             | RDS PostgreSQL in private subnets                                                                          | `d2-rds.md`           |
+| D3             | API on ECS Fargate behind a load balancer, secrets, migrations as a one-off task                           | `d3-ecs-api.md`       |
+| D3b (optional) | API Gateway HTTP API in front of the API: Entra JWT authorizer, throttling; compare with the load balancer | `d3b-api-gateway.md`  |
+| D4             | Frontend on S3 + CloudFront, Entra redirect URI                                                            | `d4-frontend.md`      |
+| D5             | SQS queue, worker service, SES                                                                             | `d5-notifications.md` |
+| D6             | GitHub Actions deployment via OIDC                                                                         | `d6-cicd.md`          |
+| D7             | Terraform: base stack and session stack                                                                    | `d7-terraform.md`     |
+| D8             | CloudWatch logs and alarms                                                                                 | `d8-monitoring.md`    |
 
 ## D0: Account security and cost guardrails
 
@@ -33,12 +33,12 @@ Do this before creating any other resource.
 
 In Billing and Cost Management → Budgets, create a monthly cost budget `fair-booking-monthly` with email alerts:
 
-| Alert | Threshold | Type |
-| --- | --- | --- |
-| Early warning | $10 | Actual |
-| Check now | $25 | Actual |
-| Stop everything | $50 | Actual |
-| Trend | $25 | Forecasted |
+| Alert           | Threshold | Type       |
+| --------------- | --------- | ---------- |
+| Early warning   | $10       | Actual     |
+| Check now       | $25       | Actual     |
+| Stop everything | $50       | Actual     |
+| Trend           | $25       | Forecasted |
 
 Also:
 
@@ -50,12 +50,12 @@ Budgets alert; they don't stop spending. Stopping resources is your job (next se
 
 ### Things that cost money even when idle
 
-| Resource | Approx. cost when left running | How to avoid |
-| --- | --- | --- |
-| NAT gateway | $30+/month | Don't create one; run tasks in public subnets with security groups |
-| Application Load Balancer | ~$20/month | Delete after the session (Terraform session stack) |
-| RDS instance | ~$15/month | Stop after the session; it restarts by itself after 7 days |
-| Public IPv4 addresses | ~$4/month each | Stop tasks; release unused Elastic IPs |
+| Resource                  | Approx. cost when left running | How to avoid                                                       |
+| ------------------------- | ------------------------------ | ------------------------------------------------------------------ |
+| NAT gateway               | $30+/month                     | Don't create one; run tasks in public subnets with security groups |
+| Application Load Balancer | ~$20/month                     | Delete after the session (Terraform session stack)                 |
+| RDS instance              | ~$15/month                     | Stop after the session; it restarts by itself after 7 days         |
+| Public IPv4 addresses     | ~$4/month each                 | Stop tasks; release unused Elastic IPs                             |
 
 Prices are approximate for Frankfurt; check the AWS Pricing Calculator.
 
