@@ -1,0 +1,17 @@
+{
+  "name": "fair-booking",
+  "version": "0.0.0",
+  "private": true,
+  "description": "B2B application for booking meeting slots at a fair stand",
+  "type": "module",
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "dev": "pnpm -r --parallel --if-present run dev",
+    "build": "pnpm -r --if-present run build",
+    "test": "pnpm -r --if-present run test",
+    "lint": "pnpm -r --if-present run lint"
+  }
+}
