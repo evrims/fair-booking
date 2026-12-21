@@ -1,0 +1,25 @@
+{
+  "name": "@fair-booking/api",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Fair Booking REST API",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --conditions=@fair-booking/source src/server.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/server.js",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@fair-booking/shared": "workspace:*",
+    "express": "^5.3.0",
+    "helmet": "^9.0.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.5",
+    "@types/supertest": "^7.2.1",
+    "supertest": "^7.3.2",
+    "tsx": "^4.23.16"
+  }
+}

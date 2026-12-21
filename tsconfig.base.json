@@ -5,6 +5,9 @@
     "lib": ["ES2023"],
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
+    // Workspace packages resolve to their TypeScript source, so no build is needed
+    // for typecheck, lint and tests. Build configs turn this off (see tsconfig.build.json).
+    "customConditions": ["@fair-booking/source"],
     "verbatimModuleSyntax": true,
     "isolatedModules": true,
 
