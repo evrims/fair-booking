@@ -4,7 +4,10 @@ import { describe, expect, it } from 'vitest';
 import { createApp } from '../src/app.js';
 import { createLogger } from '../src/logger.js';
 
-const app = createApp({ logger: createLogger({ logLevel: 'silent' }) });
+const app = createApp({
+  config: { corsOrigins: [] },
+  logger: createLogger({ logLevel: 'silent' }),
+});
 
 describe('GET /api/v1/health', () => {
   it('returns 200 with a body that matches the shared contract', async () => {

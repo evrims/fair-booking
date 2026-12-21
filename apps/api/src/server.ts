@@ -16,6 +16,6 @@ try {
 
 const logger = createLogger(config);
 
-createApp({ logger }).listen(config.port, () => {
+createApp({ config, logger }).listen(config.port, () => {
   logger.info({ port: config.port, nodeEnv: config.nodeEnv }, 'API listening');
 });

@@ -13,7 +13,10 @@ function appWithCapturedLogs() {
       callback();
     },
   });
-  const app = createApp({ logger: createLogger({ logLevel: 'info' }, destination) });
+  const app = createApp({
+    config: { corsOrigins: [] },
+    logger: createLogger({ logLevel: 'info' }, destination),
+  });
   return { app, lines };
 }
 

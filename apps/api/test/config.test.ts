@@ -3,7 +3,12 @@ import { ConfigError, loadConfig } from '../src/config.js';
 
 describe('loadConfig', () => {
   it('uses defaults when nothing is set', () => {
-    expect(loadConfig({})).toEqual({ nodeEnv: 'development', port: 3000, logLevel: 'info' });
+    expect(loadConfig({})).toEqual({
+      nodeEnv: 'development',
+      port: 3000,
+      logLevel: 'info',
+      corsOrigins: [],
+    });
   });
 
   it('reads and coerces values from the environment', () => {
@@ -11,6 +16,7 @@ describe('loadConfig', () => {
       nodeEnv: 'production',
       port: 8080,
       logLevel: 'debug',
+      corsOrigins: [],
     });
   });
 
@@ -19,6 +25,7 @@ describe('loadConfig', () => {
       nodeEnv: 'development',
       port: 3000,
       logLevel: 'info',
+      corsOrigins: [],
     });
   });
 
@@ -50,5 +57,55 @@ describe('loadConfig', () => {
 
     expect(message).toContain('PORT');
     expect(message).not.toContain('super-secret-value');
+  });
+
+  describe('CORS_ORIGINS', () => {
+    it('parses a comma-separated list and trims spaces', () => {
+      const config = loadConfig({
+        CORS_ORIGINS: ' https://app.example.com , http://localhost:5173 ',
+      });
+
+      expect(config.corsOrigins).toEqual(['https://app.example.com', 'http://localhost:5173']);
+    });
+
+    it('treats an empty value as no origins', () => {
+      expect(loadConfig({ CORS_ORIGINS: '' }).corsOrigins).toEqual([]);
+    });
+
+    it.each([
+      ['*'],
+      ['app.example.com'],
+      ['https://app.example.com/'],
+      ['https://app.example.com/path'],
+      ['https://app.example.com:443'],
+      ['https://App.Example.com'],
+      ['ftp://app.example.com'],
+    ])('rejects %s', (origin) => {
+      expect(() => loadConfig({ CORS_ORIGINS: origin })).toThrow(/CORS_ORIGINS/);
+    });
+
+    it('allows http origins outside production', () => {
+      expect(loadConfig({ CORS_ORIGINS: 'http://localhost:5173' }).corsOrigins).toEqual([
+        'http://localhost:5173',
+      ]);
+    });
+
+    it('allows https origins in production', () => {
+      const config = loadConfig({
+        NODE_ENV: 'production',
+        CORS_ORIGINS: 'https://app.example.com',
+      });
+
+      expect(config.corsOrigins).toEqual(['https://app.example.com']);
+    });
+
+    it('rejects http origins in production', () => {
+      expect(() =>
+        loadConfig({
+          NODE_ENV: 'production',
+          CORS_ORIGINS: 'https://app.example.com,http://localhost:5173',
+        }),
+      ).toThrow(/CORS_ORIGINS: only https origins are allowed in production/);
+    });
   });
 });
