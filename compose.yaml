@@ -1,4 +1,6 @@
-# Local containers. Start with: docker compose up --build
+# Local containers.
+#   docker compose up --watch                     dev: merges compose.override.yaml
+#   docker compose -f compose.yaml up --build     production image only
 name: fair-booking
 
 services:
@@ -11,9 +13,7 @@ services:
     ports:
       - '127.0.0.1:3000:3000' # reachable from this machine only
     environment:
-      PORT: '3000'
-      LOG_LEVEL: info
-      CORS_ORIGINS: ''
+      PORT: '3000' # fixed: the port mapping above depends on it
     # Hardening, as on ECS later (security.md):
     init: true # small init process forwards Ctrl+C / docker stop to Node
     read_only: true # the container can't change its own files

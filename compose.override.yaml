@@ -1,0 +1,42 @@
+# Local development. `docker compose up` merges this file into compose.yaml
+# automatically; `docker compose -f compose.yaml ...` ignores it.
+services:
+  api:
+    build:
+      target: dev
+    image: fair-booking-api:dev
+    # Optional local settings (LOG_LEVEL, CORS_ORIGINS, ...). Values under
+    # `environment` in compose.yaml win over this file.
+    env_file:
+      - path: apps/api/.env
+        required: false
+    # Compose Watch copies changed files into the container, so its file
+    # system must be writable. /tmp stays in memory, the other hardening stays.
+    read_only: false
+    environment:
+      # tsx watch misses file events on the container's overlay file system
+      # after a few restarts; polling checks the files every 300 ms instead.
+      CHOKIDAR_USEPOLLING: 'true'
+      CHOKIDAR_INTERVAL: '300'
+    develop:
+      watch:
+        # Source changes: copy into the container; tsx watch restarts the API.
+        - action: sync
+          path: apps/api/src
+          target: /repo/apps/api/src
+        - action: sync
+          path: apps/api/test
+          target: /repo/apps/api/test
+        - action: sync
+          path: packages/shared/src
+          target: /repo/packages/shared/src
+        - action: sync
+          path: packages/shared/test
+          target: /repo/packages/shared/test
+        # Dependency or config changes: rebuild the image.
+        - action: rebuild
+          path: pnpm-lock.yaml
+        - action: rebuild
+          path: apps/api/package.json
+        - action: rebuild
+          path: packages/shared/package.json

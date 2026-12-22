@@ -44,18 +44,22 @@ Run them from the repository root.
 
 ## Docker
 
-`compose.yaml` runs the API's production image (`apps/api/Dockerfile`, built from the repository root). Use it to check the image; for daily work `pnpm dev` is faster.
+The API has two images, both built from `apps/api/Dockerfile` (from the repository root):
 
-| Command                        | What it does                                                              |
-| ------------------------------ | ------------------------------------------------------------------------- |
-| `docker compose up --build`    | Build the image and start the API on http://localhost:3000 (Ctrl+C stops) |
-| `docker compose up -d --build` | The same, in the background                                               |
-| `docker compose ps`            | Show running containers                                                   |
-| `docker compose logs -f api`   | Follow the API logs (JSON, as in production)                              |
-| `docker compose exec api sh`   | Open a shell inside the running container                                 |
-| `docker compose down`          | Stop and remove the containers                                            |
+- **Development** (`dev` target): `compose.yaml` plus `compose.override.yaml`, which Compose merges automatically. Compose Watch copies your changes into the container and `tsx watch` restarts the API. Settings come from `apps/api/.env` if it exists.
+- **Production** (`prod` target): only `compose.yaml`, selected with `-f compose.yaml`. The same image runs on AWS.
 
-`pnpm dev` and the container both use port 3000: run only one at a time.
+| Command                                     | What it does                                                                    |
+| ------------------------------------------- | ------------------------------------------------------------------------------- |
+| `docker compose up --watch`                 | Start the dev container on http://localhost:3000 with hot reload (Ctrl+C stops) |
+| `docker compose run --rm api pnpm test`     | Run the tests in a one-off dev container                                        |
+| `docker compose -f compose.yaml up --build` | Build and start the production image                                            |
+| `docker compose ps`                         | Show running containers                                                         |
+| `docker compose logs -f api`                | Follow the API logs                                                             |
+| `docker compose exec api sh`                | Open a shell inside the running container                                       |
+| `docker compose down`                       | Stop and remove the containers                                                  |
+
+Changes to `pnpm-lock.yaml` or a `package.json` rebuild the dev image automatically while `--watch` runs. `pnpm dev` and the container both use port 3000: run only one at a time.
 
 ## Troubleshooting
 
