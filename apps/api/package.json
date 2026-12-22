@@ -4,6 +4,9 @@
   "private": true,
   "description": "Fair Booking REST API",
   "type": "module",
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "dev": "tsx watch --env-file-if-exists=.env --conditions=@fair-booking/source src/server.ts | pino-pretty",
     "build": "tsc -p tsconfig.build.json",

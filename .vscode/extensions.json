@@ -1,4 +1,9 @@
 {
-  "recommendations": ["esbenp.prettier-vscode", "dbaeumer.vscode-eslint"],
+  "recommendations": [
+    "esbenp.prettier-vscode",
+    "dbaeumer.vscode-eslint",
+    "docker.docker",
+    "ms-azuretools.vscode-containers"
+  ],
   "unwantedRecommendations": ["rvest.vs-code-prettier-eslint"]
 }

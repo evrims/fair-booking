@@ -1,0 +1,25 @@
+# Local containers. Start with: docker compose up --build
+name: fair-booking
+
+services:
+  api:
+    build:
+      context: . # repository root: the API needs packages/shared
+      dockerfile: apps/api/Dockerfile
+      target: prod
+    image: fair-booking-api:local
+    ports:
+      - '127.0.0.1:3000:3000' # reachable from this machine only
+    environment:
+      PORT: '3000'
+      LOG_LEVEL: info
+      CORS_ORIGINS: ''
+    # Hardening, as on ECS later (security.md):
+    init: true # small init process forwards Ctrl+C / docker stop to Node
+    read_only: true # the container can't change its own files
+    tmpfs:
+      - /tmp # the only writable place, in memory
+    cap_drop:
+      - ALL # no Linux capabilities needed for a port above 1024
+    security_opt:
+      - no-new-privileges:true

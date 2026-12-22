@@ -42,6 +42,21 @@ Run them from the repository root.
 
 `--filter api` runs a command in one package only (`api` matches `@fair-booking/api`).
 
+## Docker
+
+`compose.yaml` runs the API's production image (`apps/api/Dockerfile`, built from the repository root). Use it to check the image; for daily work `pnpm dev` is faster.
+
+| Command                        | What it does                                                              |
+| ------------------------------ | ------------------------------------------------------------------------- |
+| `docker compose up --build`    | Build the image and start the API on http://localhost:3000 (Ctrl+C stops) |
+| `docker compose up -d --build` | The same, in the background                                               |
+| `docker compose ps`            | Show running containers                                                   |
+| `docker compose logs -f api`   | Follow the API logs (JSON, as in production)                              |
+| `docker compose exec api sh`   | Open a shell inside the running container                                 |
+| `docker compose down`          | Stop and remove the containers                                            |
+
+`pnpm dev` and the container both use port 3000: run only one at a time.
+
 ## Troubleshooting
 
 - **`pnpm: command not found`:** the terminal uses another Node version. Run `nvm use` (or set the default, see Prerequisites).
